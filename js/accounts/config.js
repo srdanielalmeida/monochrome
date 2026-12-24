@@ -16,7 +16,7 @@ const getBaseURL = () => {
     ) {
         return 'https://api.monochrome.st';
     }
-    return 'https://api.monochrome.st';
+    return window.location.origin;
 };
 
 export const AUTH_BASE_URL = getBaseURL();

@@ -2776,14 +2776,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const iconBtnStyle =
                     'background:none;border:none;cursor:pointer;width:32px;height:32px;padding:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;transition:opacity 0.15s';
                 headerAccountDropdown.innerHTML = `
-                    <span style="font-size:0.75rem;color:var(--muted-foreground);padding:0.25rem 0.5rem">Connect with</span>
+                    <span style="font-size:0.75rem;color:var(--muted-foreground);padding:0.25rem 0.5rem">Entrar com</span>
                     <div style="display:flex;width:100%;justify-content:space-evenly;padding:0.25rem 0.5rem;align-items:center">
-                        <button id="header-discord-auth" title="Discord" style="${iconBtnStyle}">${discordSvg}</button>
-                        <button id="header-google-auth" class="auth-unavailable" title="Google: temporarily unavailable" disabled style="${iconBtnStyle}">${googleSvg}</button>
-                        <button id="header-github-auth" class="auth-unavailable" title="GitHub: temporarily unavailable" disabled style="${iconBtnStyle}">${githubSvg}</button>
+                        <button id="header-google-auth" title="Google" style="${iconBtnStyle}">${googleSvg}</button>
+                        <button id="header-discord-auth" class="auth-unavailable" title="Discord: indisponível" disabled style="${iconBtnStyle}">${discordSvg}</button>
+                        <button id="header-github-auth" class="auth-unavailable" title="GitHub: indisponível" disabled style="${iconBtnStyle}">${githubSvg}</button>
                     </div>
                     <hr style="border:none;border-top:1px solid var(--border);margin:0.25rem 0">
-                    <button class="btn-secondary" id="header-email-auth">Connect with Email</button>
+                    <button class="btn-secondary" id="header-email-auth">Entrar com E-mail</button>
                 `;
 
                 for (const id of ['header-discord-auth', 'header-google-auth', 'header-github-auth']) {
@@ -2801,11 +2801,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                     });
                 }
 
-                document.getElementById('header-discord-auth').onclick = () => authManager.signInWithDiscord();
+                document.getElementById('header-google-auth').onclick = () => authManager.signInWithGoogle();
                 document.getElementById('header-email-auth').onclick = () => {
                     document.getElementById('email-auth-modal').classList.add('active');
                     headerAccountDropdown.classList.remove('active');
                 };
+                const modalGoogleBtn = document.getElementById('modal-google-auth');
+                if (modalGoogleBtn) {
+                    modalGoogleBtn.onclick = () => authManager.signInWithGoogle();
+                }
             } else {
                 const data = await syncManager.getUserData();
                 const profile = data?.profile || {};
