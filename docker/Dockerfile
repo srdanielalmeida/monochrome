@@ -41,7 +41,6 @@ COPY --from=builder /app/server /app/server
 COPY --from=builder /app/docker/start.sh /app/docker/start.sh
 
 COPY nginx.conf /etc/nginx/http.d/default.conf
-COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 RUN mkdir -p /run/nginx /data && chmod +x /app/docker/start.sh
 
